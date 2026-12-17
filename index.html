@@ -31,6 +31,23 @@ p{margin:0 0 12px}.muted{color:var(--muted)}
 .item b{display:block}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
 </style>
+<style>
+body{background-image:radial-gradient(circle at 85% 0,#2f6fed1f,transparent 45%);background-repeat:no-repeat}
+header{position:relative;padding-bottom:10px}
+h1 .tag{background:linear-gradient(90deg,#2f6fed,#a855f7,#ec4899,#2f6fed);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300%}}
+.card,.item,.chips span{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px #2f6fed33;border-color:var(--accent)}
+.chips span:hover{transform:translateY(-3px);border-color:var(--accent)}
+.item:hover{transform:translateX(6px)}
+.art{height:90px;border-radius:8px;margin-bottom:12px;display:grid;place-items:center;font-size:40px;background:linear-gradient(135deg,#2f6fed,#a855f7)}
+.card:nth-child(2) .art{background:linear-gradient(135deg,#a855f7,#ec4899)}
+.card:nth-child(4) .art{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.card:nth-child(3) .art{background:linear-gradient(135deg,#0ea5e9,#10b981)}
+.reveal{opacity:0;translate:0 30px;transition:opacity .7s,translate .7s}
+.reveal.on{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
@@ -55,6 +72,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
 <div class="card"><h3>Adventure: Smart Tourism Platform</h3><p class="muted">HTML, CSS, JavaScript · Team of 4</p><p>Helps users find travel destinations by weather, season and budget, with destination details and pricing in one place.</p></div>
 <div class="card"><h3>Live Sign Language Translator</h3><p class="muted">Python, Raspberry Pi, Camera · Team of 6</p><p>Real-time system that converts sign language hand gestures into text to help speech-impaired people communicate.</p></div>
 <div class="card"><h3>TempAlert</h3><p class="muted">Java, XML, Android Studio</p><p>Android app for online weather monitoring and offline temperature analysis, tracking temperature, humidity and wind speed for storage-sensitive goods.</p></div>
+<div class="card"><h3>Camera-Based Automated Public Lighting</h3><p class="muted">Python, C++, ESP32-CAM, Firebase, PWM</p><p>Adaptive street lighting that detects activity by zone and dims LEDs to save power. Top 50 of 500 teams at PROJEXA 2026, with a paper published in IRE Journals.</p></div>
 </div></section>
 
 <section id="experience"><h2>Experience &amp; Certifications</h2>
@@ -79,5 +97,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
 </section>
 </main>
 <footer>© 2026 Murali Mahadev Naik</footer>
+<script>
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('#projects .card').forEach((c,i)=>c.insertAdjacentHTML('afterbegin','<div class="art">'+(['🧭','🤟','🌡️','💡'][i]||'💻')+'</div>'));
+if(!still){
+const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}));
+document.querySelectorAll('section').forEach(s=>{s.classList.add('reveal');o.observe(s)});
+}
+</script>
 </body>
 </html>
